@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src https:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Мои новости</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="bar" id="bar" hidden><div class="wrap">
+  <div class="row">
+    <div class="dates" id="dates">
+      <button id="older" aria-label="Предыдущий выпуск">‹</button>
+      <select id="day" aria-label="Дата выпуска"></select>
+      <button id="newer" aria-label="Следующий выпуск">›</button>
+    </div>
+    <div class="modes" role="group" aria-label="Вид">
+      <button data-mode="day">Выпуск</button><button data-mode="feed">Лента по дням</button>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Категории"></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<noscript><p class="wrap note">Для расшифровки страницы нужен JavaScript.</p></noscript>
+</body>
+</html>
