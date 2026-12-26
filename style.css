@@ -33,6 +33,8 @@ h3 { font-size: 18px; line-height: 1.3; margin: 0 0 5px; overflow-wrap: anywhere
 .lead { margin: 0; }
 .trust { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
 .trust b { font-weight: 600; color: var(--warn); }
+.trailer { margin: 6px 0 0; font-weight: 600; }
+.trailer span { font-weight: 400; font-size: 14px; color: var(--muted); }
 details { margin-top: 8px; }
 summary { color: var(--accent); cursor: pointer; width: fit-content; padding: 4px 0; }
 details p { margin: 8px 0 0; }

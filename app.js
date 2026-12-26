@@ -78,7 +78,8 @@ function points(s) {
   return out;
 }
 function card(s) {
-  const text = el("div", {}, el("h3", {}, s.title), s.summary ? el("p", { className: "lead" }, s.summary) : null, trust(s));
+  const text = el("div", {}, el("h3", {}, s.title), s.summary ? el("p", { className: "lead" }, s.summary) : null, trust(s),
+    s.trailer && isWeb(s.trailer.url) ? el("p", { className: "trailer" }, link({ url: s.trailer.url, label: "▶ Трейлер" }), el("span", {}, ` ${s.trailer.publisher}`)) : null);
   const top = el("div", { className: "top" }, text);
   if (isWeb(s.image)) {
     const img = el("img", { alt: "", loading: "lazy" });
@@ -94,8 +95,8 @@ function section(day, cat, everything) {
   const all = day.sections[cat.id] || [];
   if (!all.length) return null;
   const key = day.date + cat.id, open = everything || state.opened.has(key);
-  const node = el("section", {}, el("h2", {}, `${cat.emoji} ${cat.name}`), ...(open ? all : all.slice(0, INDEX.show)).map(card));
-  const rest = all.length - INDEX.show;
+  const node = el("section", {}, el("h2", {}, `${cat.emoji} ${cat.name}`), ...(open ? all : all.slice(0, cat.show)).map(card));
+  const rest = all.length - cat.show;
   if (rest > 0 && !everything) node.append(el("button", { className: "more", "aria-expanded": open,
     onclick: () => { open ? state.opened.delete(key) : state.opened.add(key); render(true); } },
     open ? "Свернуть" : `Показать ещё ${rest}`));
